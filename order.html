@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Order | Sheebaxafe</title>
+
+<link rel="stylesheet" href="styles.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="container nav">
+
+        <img src="logo.png"
+        class="logo-img"
+        alt="Sheebaxafe Logo">
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+
+    </div>
+
+</header>
+
+<section class="order-page">
+
+    <div class="order-container">
+
+        <h1>Place Your Order</h1>
+
+        <p>
+            Fill in your details below and continue
+            your order directly on WhatsApp.
+        </p>
+
+        <form id="whatsapp-form">
+
+            <input
+            type="text"
+            id="name"
+            placeholder="Your Name"
+            required>
+
+            <input
+            type="tel"
+            id="phone"
+            placeholder="Phone Number"
+            required>
+
+            <textarea
+            id="orderDetails"
+            placeholder="Describe your cake order"
+            required></textarea>
+
+            <button type="submit">
+                Send Order on WhatsApp
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Sheebaxafe</p>
+</footer>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form =
+    document.getElementById("whatsapp-form");
+
+    form.addEventListener("submit", function (e) {
+
+        e.preventDefault();
+
+        const name =
+        document.getElementById("name").value;
+
+        const phone =
+        document.getElementById("phone").value;
+
+        const order =
+        document.getElementById("orderDetails").value;
+
+        const message =
+`Hello Sheebaxafe,
+
+Name: ${name}
+Phone: ${phone}
+
+Order Details:
+${order}`;
+
+        const whatsappNumber = "233556168334";
+
+        const url =
+`https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(message)}`;
+
+        window.open(url, "_blank");
+
+        form.reset();
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
